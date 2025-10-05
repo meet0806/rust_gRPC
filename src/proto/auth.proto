@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthService {
+    rpc signIn(signInReq) returns(signInResp);
+    rpc signOut(signOutReq) returns(signOutResp);
+    rpc signUp(User) returns(User);
+    rpc update(User) returns(User);
+}
+
+message User {
+    string firstName = 1;
+    string lastName = 2;
+    string email = 3;
+}
+
+message signInReq {
+    string username = 1;
+    string password = 2; 
+}
+
+message signInResp {
+    User user = 1;
+    string token = 2;
+    string refreshToken = 3;
+}
+
+message signOutReq {
+    User user = 1;
+    string token = 2;
+}
+
+message signOutResp {
+}
